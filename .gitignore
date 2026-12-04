@@ -1,0 +1,8 @@
+# Never send these to GitHub
+api_key.py
+test.py
+.env
+*.key
+
+# Python's own temporary files
+__pycache__/

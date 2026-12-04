@@ -1,0 +1,30 @@
+[metadata]
+creation_date = "2026/12/01"
+maturity = "development"
+
+[rule]
+author = ["Prem"]
+description = "Test rule sent by Python through the Elastic API. Alerts when net.exe lists user accounts."
+name = "API Test - Net User Discovery"
+risk_score = 29
+severity = "low"
+type = "query"
+rule_id = "63daf097-64cb-4666-8998-741de7414d0f"
+index = ["logs-*"]
+language = "kuery"
+query = '''
+process.name : "net.exe" and process.args : "user"
+'''
+
+[[rule.threat]]
+framework = "MITRE ATT&CK"
+
+[[rule.threat.technique]]
+id = "T1087"
+name = "Account Discovery"
+reference = "https://attack.mitre.org/techniques/T1087/"
+
+[rule.threat.tactic]
+id = "TA0007"
+name = "Discovery"
+reference = "https://attack.mitre.org/tactics/TA0007/"
