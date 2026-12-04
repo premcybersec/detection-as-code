@@ -1,0 +1,28 @@
+name: Deploy rules to Elastic
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'deploy/**'
+      - 'deploy.py'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: "3.13"
+      - run: pip install requests
+      - run: python validation.py
+      - run: python mitre.py
+      - run: python deploy.py
+        env:
+          ELASTIC_KEY: ${{ secrets.ELASTIC_KEY }}
+          ELASTIC_URL: ${{ secrets.ELASTIC_URL }}

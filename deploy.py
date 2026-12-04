@@ -7,7 +7,9 @@ import requests
 
 os.chdir(os.path.dirname(os.path.abspath(__file__)))
 
-kibana = os.environ.get("ELASTIC_URL", "https://my-security-project-d58a18.kb.us-east4.gcp.elastic.cloud")
+kibana = os.environ.get("ELASTIC_URL")
+if not kibana:
+    kibana = input("Kibana URL: ")
 key = os.environ.get("ELASTIC_KEY")
 if not key:
     key = getpass.getpass("Paste key (hidden): ")
