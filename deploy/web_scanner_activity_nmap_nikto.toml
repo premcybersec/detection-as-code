@@ -2,7 +2,7 @@
 creation_date = "2023/06/11"
 
 [rule]
-author = ["Anthony Isherwood"]
+author = ["Prem Patel"]
 description = "Detects Nmap and Nikto User Agent strings."
 from = "now-6m"
 name = "Web Scanner Activity - Nmap and Nikto"
