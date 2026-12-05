@@ -2,7 +2,7 @@
 creation_date = "2023/06/11"
 
 [rule]
-author = ["Anthony Isherwood"]
+author = ["Prem Patel"]
 description = "This alert looks for both specific files and file extensions written to a file path containing Windows\\Temp\\."
 from = "now-6m"
 name = "Suspicious File Written to Temp Directory"
